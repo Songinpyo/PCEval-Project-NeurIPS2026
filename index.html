@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="PCEval evaluates physical computing capabilities of large language models through 300 tasks across Arduino Uno and ESP32 projects."
+    />
+    <title>
+      PCEval: Physical Computing Capabilities of Large Language Models
+    </title>
+    <link
+      href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/academicons.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>
+        PCEval: A Benchmark for Evaluating Physical Computing Capabilities of
+        Large Language Models
+      </h1>
+      <p class="venue">NeurIPS 2026</p>
+      <!-- Add each author's URL as href when available. -->
+      <p class="authors">
+        <a
+          class="author-link"
+          role="link"
+          aria-disabled="true"
+          data-author="inpyo-song"
+          href="https://songinpyo.github.io/"
+          >Inpyo Song</a
+        >,
+        <a
+          class="author-link"
+          role="link"
+          aria-disabled="true"
+          data-author="eunji-chon"
+          href="https://eunjichon.github.io/"
+          >Eunji Chon</a
+        >,
+        <a
+          class="author-link"
+          role="link"
+          aria-disabled="true"
+          data-author="jangwon-lee"
+          href="https://leejang.github.io/"
+          >Jangwon Lee</a
+        >
+      </p>
+      <p class="affiliation">Sungkyunkwan University, South Korea</p>
+      <nav class="publication-links" aria-label="Research resources">
+        <!-- Replace Paper href with the NeurIPS proceedings URL when available. -->
+        <a class="button" href="assets/paper.pdf"
+          ><img
+            class="resource-icon"
+            src="assets/file-pdf.svg"
+            alt=""
+            aria-hidden="true"
+          />Paper</a
+        >
+        <a
+          class="button"
+          href="https://arxiv.org/abs/2601.02404"
+          target="_blank"
+          rel="noopener"
+          ><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a
+        >
+        <a class="button" href="https://github.com/eunjichon/PCEval-Source" target="_blank" rel="noopener">
+          <img
+            class="resource-icon"
+            src="assets/github.svg"
+            alt=""
+            aria-hidden="true"
+          />Code
+        </a>
+        <a class="button" href="https://huggingface.co/datasets/eunzee/PCEval" target="_blank" rel="noopener">
+          <img
+            class="resource-icon"
+            src="assets/huggingface.svg"
+            alt=""
+            aria-hidden="true"
+          />Data
+        </a>
+        <a
+          class="button lab-button"
+          href="https://i2slab.skku.edu/home"
+          target="_blank"
+          rel="noopener"
+          ><img
+            class="lab-button-icon"
+            src="assets/lab-logo.png"
+            alt=""
+            aria-hidden="true"
+          />I2SLAB</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="teaser container" aria-label="Benchmark overview">
+        <a
+          href="assets/Front_Image2.pdf"
+          target="_blank"
+          rel="noopener"
+          aria-label="Open the benchmark overview figure at full size"
+          ><img
+            src="assets/Front_Image2.svg"
+            width="2427"
+            height="999"
+            alt="PCEval workflow: project descriptions, circuits and code are provided to LLMs; generated artifacts undergo circuit validation and execution-based testing."
+        /></a>
+        <figure class="teacher-quote">
+          <blockquote>
+            <p>
+              &ldquo;In physical computing, working with circuits is absolutely
+              essential, and that&rsquo;s just something AI can&rsquo;t help
+              with. These days, tools like Gemini in Colab can write and even
+              suggest code, which is great. But it&rsquo;s not like an arm can
+              suddenly pop out and build the circuit for you.&rdquo;
+            </p>
+          </blockquote>
+          <figcaption>
+            &mdash; Public High School Computer Science Teacher C,
+            <a href="assets/paper.pdf#page=2" target="_blank" rel="noopener"
+              >Appendix A, Q4</a
+            >
+          </figcaption>
+        </figure>
+        <p class="teaser-caption teaser-role">
+          To address this gap, we introduce
+          <strong>PCEval (Physical Computing Evaluation)</strong>, the first
+          benchmark designed to systematically evaluate whether LLMs can reason
+          under physical constraints.
+        </p>
+      </section>
+      <section class="section band" id="abstract">
+        <div class="narrow">
+        <h2>Abstract</h2>
+        <p>
+          Large Language Models (LLMs) have demonstrated remarkable capabilities
+          across various domains, including software development, education, and
+          technical assistance. However, a fundamental question remains
+          unresolved: can LLMs reason about physical constraints—the rules
+          governing how abstract computations must map onto real-world hardware?
+          This capability is distinct from, and arguably more demanding than,
+          software generation alone, as it requires grounding language
+          understanding in spatial, electrical, and connectivity constraints.
+        </p>
+        <p>
+          To address this gap, we introduce
+          <strong>PCEval (Physical Computing Evaluation)</strong>, a benchmark
+          and evaluation protocol for physical computing education that enables
+          fully automatic, execution-based assessment of LLMs across both
+          logical and physical implementation artifacts, without human grading.
+          Our evaluation framework assesses LLMs in generating circuits and
+          producing compatible code across varying levels of project complexity.
+        </p>
+        <p>
+          Through comprehensive testing of 14 leading models, PCEval provides
+          the first reproducible and automatically validated empirical
+          assessment of LLMs’ ability to reason about fundamental hardware
+          implementation constraints within a simulation environment. Our
+          findings reveal that while LLMs perform well in code generation and
+          logical circuit design, they struggle significantly with physical
+          breadboard layout creation, particularly in managing proper pin
+          connections and avoiding circuit errors. PCEval advances our
+          understanding of AI assistance in hardware-dependent computing
+          environments and establishes a foundation for developing more
+          effective tools to support physical computing education.
+        </p>
+              </div>
+      </section>
+      <section class="benchmark-design" id="benchmark-design">
+        <h2>PCEval Benchmark Design</h2>
+        <div class="container stats" aria-label="Benchmark statistics">
+          <div><strong>75</strong><span>Curated projects</span></div>
+          <div>
+            <strong class="board-names">Arduino Uno<br />ESP32</strong
+            ><span>Boards</span>
+          </div>
+          <div><strong>17</strong><span>Evaluated models</span></div>
+          <div><strong>300</strong><span>Task instances</span></div>
+        </div>
+      </section>
+      <section class="section" id="tasks">
+        <div class="container">
+          <h2>Tasks</h2>
+          <p class="intro">
+            Five core components: (D)escription, (L)ogical circuit, (P)hysical circuit, (C)ode, (T)est procedure
+          </p>
+          <div class="task-grid">
+            <article>
+              <span class="formula task-0">D, C &rarr; L</span>
+              <h3>Logical Circuit Generation</h3>
+              <p>
+                Evaluates ability to infer necessary hardware
+                components and their abstract logical connections
+                based on functional requirements and program logic.
+              </p>
+            </article>
+            <article>
+              <span class="formula task-1">D, C &rarr; P</span>
+              <h3>Physical Circuit Generation</h3>
+              <p>
+                Assesses the LLM’s understanding of
+                practical hardware integration, including valid wire routing
+                adhering to breadboard mechanics and physical constraints.
+              </p>
+            </article>
+            <article>
+              <span class="formula task-2">D, L &rarr; C</span>
+              <h3>Code Generation from Logical Circuit</h3>
+              <p>
+                Tests the ability to translate a conceptual
+                circuit design into working code.
+              </p>
+            </article>
+            <article>
+              <span class="formula task-3">D, P &rarr; C</span>
+              <h3>Code Generation from Physical Circuit</h3>
+              <p>
+                Generate the code that is compatible with this specific physical hardware configuration,
+                including adherence to the explicit pin assignments dictated by
+                the breadboard layout.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section band" id="automated-evaluation">
+        <div class="container">
+        <h2>Automated Evaluation</h2>
+        <div class="evaluation-copy">
+          <p>
+            Prior efforts on LLMs for electronics relied on labor-intensive manual expert evaluation.
+            Our framework eliminates subjective manual assessment through
+            decomposed tasks and simulation-based validation, enabling
+            reproducible evaluation without domain expert intervention.
+          </p>
+          <p>
+            We ultimately selected
+            <a href="https://wokwi.com/" target="_blank" rel="noopener"
+              >Wokwi</a
+            >
+            for automated evaluation due to its API accessibility and component
+            coverage, while the framework itself remains simulator-agnostic.
+          </p>
+        </div>
+        <div class="evaluation-videos">
+          <figure>
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              aria-label="Button LED automated evaluation: Success"
+            >
+              <source src="assets/Button_LED_Success.mp4" type="video/mp4" />
+              <a href="assets/Button_LED_Success.mp4">Button LED: Success</a>
+            </video>
+            <figcaption>Button LED &mdash; Success</figcaption>
+          </figure>
+          <figure>
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              controls
+              preload="metadata"
+              aria-label="Button LED automated evaluation: Fail"
+            >
+              <source src="assets/Button_LED_Fail.mp4" type="video/mp4" />
+              <a href="assets/Button_LED_Fail.mp4">Button LED: Fail</a>
+            </video>
+            <figcaption>Button LED &mdash; Failure</figcaption>
+          </figure>
+        </div>
+              </div>
+      </section>
+      <section class="section container" id="results">
+        <h2>Quantitative Results</h2>
+        <p class="intro">Comparative performance (success rate %) of various LLMs on PCEval benchmark tasks, highlighting differential capabilities across circuit generation and code generation domains.</p>
+        <div class="result-charts">
+          <figure>
+            <h3>
+              <span class="formula task-0">D, C &rarr; L</span>
+            </h3>
+            <a
+              class="chart-scroll" tabindex="0" href="assets/results-task-0.svg"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open Logical Circuit Generation graph at full size"
+              ><img
+                src="assets/results-task-0.svg"
+                width="720"
+                height="850"
+                loading="lazy"
+                alt="Success rates for Logical Circuit Generation across all 17 evaluated models. Exact values are available in the data table below."
+            /></a>
+          </figure>
+          <figure>
+            <h3>
+              <span class="formula task-1">D, C &rarr; P</span>
+            </h3>
+            <a
+              class="chart-scroll" tabindex="0" href="assets/results-task-1.svg"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open Physical Circuit Generation graph at full size"
+              ><img
+                src="assets/results-task-1.svg"
+                width="720"
+                height="850"
+                loading="lazy"
+                alt="Success rates for Physical Circuit Generation across all 17 evaluated models. Exact values are available in the data table below."
+            /></a>
+          </figure>
+          <figure>
+            <h3>
+              <span class="formula task-2">D, L &rarr; C</span>
+            </h3>
+            <a
+              class="chart-scroll" tabindex="0" href="assets/results-task-2.svg"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open Code Generation from Logical Circuit graph at full size"
+              ><img
+                src="assets/results-task-2.svg"
+                width="720"
+                height="850"
+                loading="lazy"
+                alt="Success rates for Code Generation from Logical Circuit across all 17 evaluated models. Exact values are available in the data table below."
+            /></a>
+          </figure>
+          <figure>
+            <h3>
+              <span class="formula task-3">D, P &rarr; C</span>
+            </h3>
+            <a
+              class="chart-scroll" tabindex="0" href="assets/results-task-3.svg"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open Code Generation from Physical Circuit graph at full size"
+              ><img
+                src="assets/results-task-3.svg"
+                width="720"
+                height="850"
+                loading="lazy"
+                alt="Success rates for Code Generation from Physical Circuit across all 17 evaluated models. Exact values are available in the data table below."
+            /></a>
+          </figure>
+        </div>
+<details class="result-data">
+          <summary>Success rates (%)</summary>
+          <div
+            class="table-wrap"
+            tabindex="0"
+            role="region"
+            aria-label="Model success rates; scroll horizontally on small screens"
+          >
+            <table>
+              <caption>
+                Mean over five independent trials
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Model</th>
+                  <th scope="col"><span class="formula task-0">D, C &rarr; L</span></th>
+                  <th scope="col"><span class="formula task-1">D, C &rarr; P</span></th>
+                  <th scope="col"><span class="formula task-2">D, L &rarr; C</span></th>
+                  <th scope="col"><span class="formula task-3">D, P &rarr; C</span></th>
+                  <th scope="col">Overall</th>
+                </tr>
+              </thead>
+              <tbody>
+<tr class="model-group"><th colspan="6" scope="rowgroup">Closed Source</th></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/openai.svg" alt="" aria-hidden="true">GPT 5.6 Sol</span></th><td>59.5</td><td><strong>60.0</strong></td><td><strong>77.3</strong></td><td>69.1</td><td><strong>66.5</strong></td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/openai.svg" alt="" aria-hidden="true">GPT 5.6 Terra</span></th><td>46.4</td><td>40.3</td><td>72.5</td><td>68.8</td><td>57.0</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/anthropic.svg" alt="" aria-hidden="true">Claude Sonnet 5</span></th><td>67.2</td><td>16.0</td><td>70.4</td><td>72.3</td><td>56.5</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/openai.svg" alt="" aria-hidden="true">GPT-4o-mini</span></th><td>50.9</td><td>1.3</td><td>54.4</td><td>53.6</td><td>40.1</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/google.svg" alt="" aria-hidden="true">Gemini-2.0-Flash-Lite</span></th><td>51.2</td><td>2.7</td><td>56.3</td><td>57.3</td><td>41.9</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/anthropic.svg" alt="" aria-hidden="true">Claude Haiku 4.5</span></th><td>58.1</td><td>3.7</td><td>69.1</td><td>64.3</td><td>48.8</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/google.svg" alt="" aria-hidden="true">Gemini-2.0-Flash</span></th><td>60.5</td><td>17.9</td><td>59.7</td><td>55.7</td><td>48.5</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/google.svg" alt="" aria-hidden="true">Gemini-3.1-Flash-Lite</span></th><td><strong>71.5</strong></td><td>26.9</td><td>72.3</td><td>68.8</td><td>59.9</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/openai.svg" alt="" aria-hidden="true">GPT-4.1</span></th><td>54.1</td><td>16.0</td><td>68.8</td><td>63.2</td><td>50.5</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/openai.svg" alt="" aria-hidden="true">GPT-4o</span></th><td>62.4</td><td>28.5</td><td>65.3</td><td>61.1</td><td>54.3</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/openai.svg" alt="" aria-hidden="true">GPT-5-mini</span></th><td>56.5</td><td>44.8</td><td>70.9</td><td><strong>72.5</strong></td><td>61.2</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/openai.svg" alt="" aria-hidden="true">o3-mini</span></th><td>65.3</td><td>46.4</td><td>71.5</td><td>71.2</td><td>63.6</td></tr>
+<tr class="model-group"><th colspan="6" scope="rowgroup">Open Source</th></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/meta.svg" alt="" aria-hidden="true">LLaMA 3.1 (8B)</span></th><td>24.3</td><td>1.6</td><td>29.6</td><td>25.9</td><td>20.3</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/deepseek.svg" alt="" aria-hidden="true">DeepSeek-Coder-V2 (16B)</span></th><td>33.3</td><td>0.8</td><td>34.1</td><td>21.1</td><td>22.3</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/google.svg" alt="" aria-hidden="true">Gemma 3 (27B)</span></th><td>52.8</td><td>1.6</td><td>36.0</td><td>37.3</td><td>31.9</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/microsoft.svg" alt="" aria-hidden="true">Phi 4 (14B)</span></th><td>37.1</td><td>2.4</td><td>49.1</td><td>37.9</td><td>31.6</td></tr>
+<tr><th scope="row"><span class="model-name"><img class="model-icon" src="assets/model-icons/mistral.svg" alt="" aria-hidden="true">Mistral-Small 3 (24B)</span></th><td>51.5</td><td>14.1</td><td>49.1</td><td>35.7</td><td>37.6</td></tr>
+</tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+      <section class="section" id="qualitative">
+        <div class="container">
+          <h2>Qualitative Results</h2>
+          <figure>
+            <a
+              href="assets/Qualitative_Traffic.pdf"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open circuit examples at full size"
+              ><img
+                src="assets/Qualitative_Traffic.svg"
+                width="2262"
+                height="1000"
+                loading="lazy"
+                alt="Traffic-light project circuit examples from the paper, comparing successful and failed generated breadboard layouts."
+            /></a>
+            <figcaption>
+              Qualitative examples of LLM-generated physical circuits for a
+              traffic light project (level 4),<br>illustrating successful and
+              failed attempts with corresponding error analyses.
+            </figcaption>
+          </figure>
+          <figure>
+            <a
+              href="assets/ESP_qual1.pdf"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open ESP32 circuit examples as PDF"
+              ><img
+                src="assets/ESP_qual1.svg"
+                width="2268"
+                height="1000"
+                loading="lazy"
+                alt="ESP32 pushbutton-controlled LED: generated circuits from o3-Mini, Claude Haiku 4.5, and Gemini 3.1-Flash-Lite compared with the reference circuit."
+            /></a>
+            <figcaption>
+              This is a ESP32 project that controls an LED with a pushbutton.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section narrow" id="bibtex">
+        <h2>BibTeX</h2>
+        <pre><code>@inproceedings{song2026pceval,
+  title     = {{PCEval}: A Benchmark for Evaluating Physical Computing Capabilities of Large Language Models},
+  author    = {Song, Inpyo and Chon, Eunji and Lee, Jangwon},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2601.02404}
+}</code></pre>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <nav class="footer-icons" aria-label="Footer research resources">
+          <a class="footer-icon-link" href="assets/paper.pdf" aria-label="Paper" title="Paper"><img src="assets/file-pdf.svg" alt=""></a>
+          <a class="footer-icon-link" href="https://github.com/eunjichon/PCEval-Source" target="_blank" rel="noopener" aria-label="Code" title="Code"><img src="assets/github.svg" alt=""></a>
+        </nav>
+        <div class="footer-copy">
+          <p>This website template is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+          <p>Website template borrowed from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p>
+        </div>
+      </div>
+    </footer>
+
+  </body>
+</html>
